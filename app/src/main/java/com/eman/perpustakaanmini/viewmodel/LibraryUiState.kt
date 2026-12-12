@@ -2,16 +2,16 @@ package com.eman.perpustakaanmini.viewmodel
 
 import com.eman.perpustakaanmini.model.Book
 
-/** Satu representasi state yang diperlukan antarmuka. */
 data class LibraryUiState(
     val books: List<Book> = emptyList(),
     val searchQuery: String = "",
-    val favoriteIds: Set<String> = emptySet()
+    val favoriteIds: Set<String> = emptySet(),
+    val isLoading: Boolean = true
 ) {
     val visibleBooks: List<Book>
-        get() = books.filter { book ->
-            book.title.contains(searchQuery, ignoreCase = true) ||
-                    book.author.contains(searchQuery, ignoreCase = true)
+        get() = books.filter {
+            it.title.contains(searchQuery, ignoreCase = true) ||
+                    it.author.contains(searchQuery, ignoreCase = true)
         }
 
     val favoriteBooks: List<Book>

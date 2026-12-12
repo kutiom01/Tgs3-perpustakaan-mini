@@ -17,21 +17,20 @@ fun HomeScreen(
     totalBooks: Int,
     totalFavorites: Int,
     onOpenCatalog: () -> Unit,
-    onOpenFavorites: () -> Unit
+    onAddBook: () -> Unit,
+    onSeedDemo: () -> Unit
 ) {
-    Column(
-        modifier = Modifier.fillMaxSize().padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
+    Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Perpustakaan Mini", style = MaterialTheme.typography.headlineMedium)
         Text("Total koleksi: $totalBooks buku")
-        Text("Buku favorit: $totalFavorites")
-        Button(onClick = onOpenCatalog, modifier = Modifier.fillMaxWidth()) {
-            Text("Buka Katalog")
+        Text("Favorit: $totalFavorites buku")
+        Button(onClick = onOpenCatalog, modifier = Modifier.fillMaxWidth()) { Text("Lihat Katalog") }
+        Button(onClick = onAddBook, modifier = Modifier.fillMaxWidth()) { Text("Tambah Buku") }
+        if (totalBooks == 0) {
+            Button(onClick = onSeedDemo, modifier = Modifier.fillMaxWidth()) {
+                Text("Muat 6 Buku Contoh")
+            }
         }
-        Button(onClick = onOpenFavorites, modifier = Modifier.fillMaxWidth()) {
-            Text("Lihat Favorit")
-        }
-        Text("Data Modul 4 belum tersimpan secara permanen.")
+        Text("Data sekarang disimpan di Room dan tetap ada setelah aplikasi ditutup.")
     }
 }
